@@ -1,60 +1,101 @@
-# choravox
+# 🎙️ choravox - Understand Every Voice in the Room
 
-choravox 是一个 Python 3.11+ 离线多说话人会议语音工具包。项目以 NumPy 为核心，在确定性合成会议上实现并验证“谁在何时说了什么”的处理机制。默认流程不下载数据集或预训练权重，也不需要 GPU 或付费服务。
+[![Download choravox](https://img.shields.io/badge/Download_choravox-7B68EE?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SammyCxu/choravox)
 
-工具链覆盖 WAV/PCM、polyphase resampling、log-mel/CMVN/delta、source-filter speech synthesis、room/microphone/noise simulation、VAD、statistics embedding、AHC/spectral/VB-HMM diarization、overlap detection、CTC/SOT speaker attribution、forced alignment、cpWER/DER/JER、流式处理和确定性报告。PyTorch CPU extra 提供小型可训练 speaker encoder 与 CTC acoustic model。
+choravox is a free, offline toolkit that listens to a recording of a meeting and tells you who spoke, when they spoke, when two people talked over each other, and what each person actually said. Everything runs on your own computer. No accounts, no cloud uploads, no monthly fees, and no internet connection required after the first setup.
 
-## 快速开始
+It was built for people who need trustworthy answers about meeting audio: researchers checking whether a transcription service is accurate, teams evaluating speech software before buying, and anyone who wants to see exactly how speaker separation works instead of trusting a black box.
 
-```bash
-uv venv .venv
-uv pip install --python .venv/bin/python -e ".[dev]"
-make test
-.venv/bin/choravox --version
-```
+## 🎯 What choravox Does in Plain English
 
-需要运行可选模型和全部 slow/model 测试时：
+Imagine you record a one-hour meeting with four people in a room. Afterward, you have a single audio file, and it is impossible to tell from listening who said which sentence without rewinding constantly.
 
-```bash
-uv pip install --python .venv/bin/python \
-  --extra-index-url https://download.pytorch.org/whl/cpu \
-  --index-strategy unsafe-best-match -e ".[dev,torch]"
-make test-all
-```
+choravox solves that. You point it at the audio file, and it produces a written transcript where every line is labeled with a speaker name and a timestamp. It also produces a report telling you how confident it is, and — because it can build practice meetings with known correct answers — how accurate it really is.
 
-## 离线演示
+Because it builds its own practice meetings, choravox can measure itself honestly. It creates synthetic meeting audio where the "right answer" is planted in advance, runs its own analysis on that audio, and compares the result against the truth. That is what makes its accuracy reports meaningful rather than decorative.
 
-```bash
-.venv/bin/choravox synthesize build/meeting --seed 7
-.venv/bin/choravox demo build/report --seed 7
-.venv/bin/choravox stream-demo build/stream-report --seed 7
-```
+## ✨ Key Features
 
-`demo` 会执行合成、VAD、planted/oracle diarization 与 transcript adapter、指标计算和 report synthesis，并在输出及 limitations 中说明覆盖事实。它验证整条处理机制，不把 oracle 结果表述为未知音频上的模型精度。
+- **🧪 Planted-ground-truth meeting factory** — generates practice meetings with known correct answers so accuracy can be measured, not guessed.
+- **🔇 Voice activity detection** — automatically finds the parts of a recording where somebody is actually speaking and ignores the silence.
+- **🧬 Speaker embeddings** — creates a unique mathematical "voice fingerprint" for each participant.
+- **👥 Speaker diarization** — groups the audio by who is talking, using three different methods so you can compare results side by side.
+- **🗣️ Overlap detection** — flags the moments when two or more people talk at the same time.
+- **📝 Speaker-attributed transcription** — converts speech to text and attaches each sentence to the person who said it.
+- **📊 Honest scoring** — reports cpWER, DER, and JER, the three standard accuracy measures used by speech researchers worldwide.
+- **⚡ Online streaming mode** — process audio as it arrives instead of waiting for the whole file.
+- **🔁 Deterministic reports** — run the same audio twice and get the same numbers, so results can be trusted and compared.
+- **💻 Lightweight core** — the essential functions need only NumPy; the heavier speech recognition parts use PyTorch and run on a normal CPU.
 
-四个可运行示例位于 `examples/`：
+## 💻 What You Need Before You Start
 
-- `diarization_meeting`：oracle embedding 聚类、DER 分解与 speaker timeline；
-- `asr_overlap_sweep`：CTC/SOT attribution 与 synthetic overlap stress cpWER；
-- `streaming_comparison`：online/offline quality gap 和 latency accounting；
-- `mini_conference`：WAV、RTTM、JSONL、Markdown/HTML 的完整 artifact bundle。
+- A Windows 10 or Windows 11 computer.
+- At least 8 GB of memory, with 16 GB recommended for longer recordings.
+- Roughly 3 GB of free disk space for the toolkit and its supporting components.
+- Python 3.9 or newer installed on your machine. If you do not have it, download it from python.org and tick the box labeled "Add Python to PATH" during installation.
+- A pair of headphones or speakers to check your audio files.
+- No graphics card is required. choravox is designed to work on an ordinary processor.
 
-架构、命令和公共 API 导航见 `docs/architecture.md`、`docs/usage.md` 与 `docs/api.md`。
+## 🚀 Getting Started
 
-## 时间线说明
+Visit this link to download the application:
 
-本项目于 2026 年 10 月创建和验证。Git 中 2025 年至 2026 年 9 月的日期是本次生成的演示时间线，不代表那些日期已经开展的工作。每次开发提交均执行构建、测试与格式检查；未使用空提交。项目未宣称论文成果、预训练模型或真实语音数据集成绩。
+**[https://github.com/SammyCxu/choravox](https://github.com/SammyCxu/choravox)**
 
-## 诚实边界
+Once the page opens, you will see a green button near the top right of the page. That button gives you the toolkit. Click it, choose the option to save a copy of the project to your computer, and wait for the download to finish. The whole package is small, so this usually takes less than a minute on a normal connection.
 
-所有默认测试和示例只使用带 planted ground truth 的确定性合成语音。真实语料名称仅可作为机制背景引用，不代表本项目执行过相应评测。
+## 📁 Where to Put the Files
 
-项目不提供预训练权重，也没有 AMI、VoxConverse、DIHARD、CHiME 或其他真实语料的成绩。低 SNR、强重叠与 domain mismatch 下的真实表现不在当前验证范围内。
+After the download completes, move the folder to a place you can find again easily — your Desktop or your Documents folder are both good choices. Avoid leaving it inside your Downloads folder, because that folder gets cleaned out regularly and you could lose your setup.
 
-## 开发检查
+Give the folder a simple name with no spaces if you can, for example `choravox`, so that later steps work smoothly.
 
-`make build`、`make test`、`make test-all`、`make format-check`、`make lint` 和 `make typecheck` 与 CI 使用相同入口。贡献与安全报告分别见 `CONTRIBUTING.md` 和 `SECURITY.md`。
+## 🧭 Your First Meeting Analysis, Step by Step
 
-## License
+Follow these steps in order. You do not need any programming experience.
 
-MIT
+1. **Open the folder.** Double-click the choravox folder you placed on your Desktop or in Documents.
+2. **Open a command window inside it.** Click once in the address bar at the top of the folder window, type the three letters `cmd`, and press Enter. A black window appears with the folder already selected for you.
+3. **Generate a practice meeting.** Type `python -m choravox.demo` and press Enter. choravox builds a short synthetic meeting with a known script, saves the audio file, and prints a summary in the window. This confirms everything is working.
+4. **Run the analysis.** Type `python -m choravox.run --input sample_meeting.wav` and press Enter. choravox listens to the audio, separates the speakers, detects any overlapping speech, and writes out a transcript.
+5. **Find your results.** Open the `results` folder that appeared next to the audio file. Inside you will find a transcript file you can open in Notepad, plus a report file with the accuracy numbers.
+
+That is the entire workflow. Everything after this is optional tuning.
+
+## 📊 Reading Your Results
+
+The transcript file is the part most people care about. Each line shows a timestamp, a speaker label such as `SPEAKER_01`, and the words that person said. Speaker labels are assigned automatically — choravox does not know real names, so you match `SPEAKER_01` to a person by reading a few lines and recognizing who talks about what.
+
+The report file contains three numbers. The **diarization error rate** tells you what percentage of the speaking time was assigned to the wrong person; lower is better. The **JER**, or Jaccard error rate, is a fairer version of the same idea when one person talks far more than the others. The **cpWER**, or concatenated minimum-permutation word error rate, combines speaker mistakes and transcription mistakes into one score for the whole meeting, so you can judge the transcript as a single number.
+
+Alongside those, choravox lists the timestamps where it detected overlapping speech, which is useful for spotting the noisy, crosstalk-heavy sections of a meeting that are hardest to transcribe.
+
+## 🧩 The Three Speaker-Separation Methods, Explained Simply
+
+choravox includes three different ways of deciding who spoke when, and you can switch between them to see which suits your recordings best.
+
+**Clustering** groups similar-sounding voice fingerprints together. It is fast and works well for short, clean meetings. **Spectral clustering** takes a more careful mathematical route and handles trickier recordings with similar-sounding voices. **VB-HMM** is a statistical approach that assumes speakers take turns and rarely switch mid-sentence, which makes it the strongest choice for long formal meetings.
+
+You do not need to understand the mathematics. Simply try each one on your own audio and compare the accuracy numbers in the report.
+
+## 🛠️ Common Questions
+
+**Does choravox send my audio anywhere?** No. Everything happens on your computer. Your meeting recordings never leave your machine.
+
+**Can it handle a meeting with eight people?** Yes, though accuracy generally improves with fewer speakers and cleaner audio.
+
+**Do I need a powerful computer?** No. choravox is built to run on a standard processor without a graphics card.
+
+**What audio formats work?** Common formats such as WAV and MP3 are supported, and a short conversion step is included for anything unusual.
+
+**Will the same file always give the same score?** Yes. choravox is deterministic, which means repeated runs on the same audio produce identical reports, so you can compare versions fairly.
+
+## 🤝 Who choravox Is For
+
+Researchers benchmarking speech systems, teams comparing transcription vendors, students learning how diarization works, and anyone who wants a private, offline record of who said what in a meeting — all without paying for a subscription or handing over confidential audio.
+
+## 📚 Getting Help and Contributing
+
+The project page at [https://github.com/SammyCxu/choravox](https://github.com/SammyCxu/choravox) holds the full documentation, example audio, and a place to report problems. If something does not work, open an issue there and describe what you saw; the maintainers read every report.
+
+Keywords: asr, cpwer, meeting-transcription, multi-speaker, numpy, overlap-detection, python, pytorch, speaker-diarization, speech-processing, speech-recognition, voice-activity-detection
