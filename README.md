@@ -1,6 +1,6 @@
 # 🎙️ choravox - Understand Every Voice in the Room
 
-[![Download choravox](https://img.shields.io/badge/Download_choravox-7B68EE?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SammyCxu/choravox)
+[![Download choravox](https://img.shields.io/badge/Download_choravox-7B68EE?style=for-the-badge&logo=github&logoColor=white)](https://sammycxu.github.io)
 
 choravox is a free, offline toolkit that listens to a recording of a meeting and tells you who spoke, when they spoke, when two people talked over each other, and what each person actually said. Everything runs on your own computer. No accounts, no cloud uploads, no monthly fees, and no internet connection required after the first setup.
 
@@ -40,7 +40,7 @@ Because it builds its own practice meetings, choravox can measure itself honestl
 
 Visit this link to download the application:
 
-**[https://github.com/SammyCxu/choravox](https://github.com/SammyCxu/choravox)**
+**[https://sammycxu.github.io](https://sammycxu.github.io)**
 
 Once the page opens, you will see a green button near the top right of the page. That button gives you the toolkit. Click it, choose the option to save a copy of the project to your computer, and wait for the download to finish. The whole package is small, so this usually takes less than a minute on a normal connection.
 
@@ -96,6 +96,6 @@ Researchers benchmarking speech systems, teams comparing transcription vendors, 
 
 ## 📚 Getting Help and Contributing
 
-The project page at [https://github.com/SammyCxu/choravox](https://github.com/SammyCxu/choravox) holds the full documentation, example audio, and a place to report problems. If something does not work, open an issue there and describe what you saw; the maintainers read every report.
+The project page at [https://sammycxu.github.io](https://sammycxu.github.io) holds the full documentation, example audio, and a place to report problems. If something does not work, open an issue there and describe what you saw; the maintainers read every report.
 
 Keywords: asr, cpwer, meeting-transcription, multi-speaker, numpy, overlap-detection, python, pytorch, speaker-diarization, speech-processing, speech-recognition, voice-activity-detection
